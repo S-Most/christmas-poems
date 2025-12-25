@@ -1,0 +1,164 @@
+:root {
+    --bg-color: #0d1b2a;
+    --snow-color: #ffffff;
+    --paper-color: #f4e4bc;
+    --ink-color: #4a0404;
+    --gold-accent: #d4af37;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    font-family: 'Lora', serif;
+    font-family: "Shadows Into Light", cursive;
+    overflow-x: hidden;
+    color: var(--ink-color);
+    min-height: 100vh;
+}
+
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+        radial-gradient(4px 4px at 100px 50px, #fff, transparent),
+        radial-gradient(6px 6px at 200px 150px, #fff, transparent),
+        radial-gradient(3px 3px at 300px 250px, #fff, transparent);
+    background-size: 550px 550px;
+    animation: snow 10s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes snow {
+    0% {
+        background-position: 0px 0px, 0px 0px, 0px 0px;
+    }
+
+    100% {
+        background-position: 550px 550px, 100px 400px, -100px 300px;
+    }
+}
+
+.main-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+header h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    color: var(--gold-accent);
+    font-size: 4rem;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+    margin-top: 0;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.content-area {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.side-decor {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.side-decor svg {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+    opacity: 0.9;
+    transition: transform 0.3s ease;
+}
+
+.side-decor svg:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.poem-card {
+    flex: 2;
+    background-color: var(--paper-color);
+    color: var(--ink-color);
+    padding: 3rem 4rem;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transform: rotate(-1deg);
+    position: relative;
+    border-radius: 2px;
+}
+
+.poem-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    mix-blend-mode: multiply;
+}
+
+#poem-content {
+    /* font-family: 'Cedarville Cursive', cursive; */
+    font-family: "Shadows Into Light", cursive;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 900px) {
+    .content-area {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .side-decor {
+        flex-direction: row;
+        width: 100%;
+        gap: 1rem;
+        order: 2;
+    }
+
+    .side-decor svg {
+        width: 60px;
+        height: 60px;
+    }
+
+    .poem-card {
+        order: 1;
+        padding: 2rem;
+        transform: rotate(0deg);
+        width: 90%;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+    }
+}
